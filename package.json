@@ -1,6 +1,6 @@
 {
   "name": "rishabh-ai-context",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Analyze a Node/Express/EJS/React/Next.js/NestJS project and generate token-efficient AI context, an MCP server, skills and rules for Cursor, Claude Code, Antigravity, Copilot, Windsurf and AGENTS.md tools.",
   "bin": {
     "rishabh-ai-context": "bin/rishabh-ai-context.js"

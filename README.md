@@ -22,7 +22,8 @@ npm exec -- rishabh-ai-context hook     # optional git pre-commit
 
 **Prefer npm over npx:** after install use `npm exec -- rishabh-ai-context <cmd>` or `npm run ai:init|update|doctor|audit|security`. MCP in IDEs defaults to `npm exec` (use `--npx` on init to force npx).
 
-**All commands (plain English + flow diagrams):** [docs/COMMANDS.md](docs/COMMANDS.md) · Terminal: `npm exec -- rishabh-ai-context help`
+**All commands (plain English + flow diagrams):** [docs/COMMANDS.md](docs/COMMANDS.md) · Terminal: `npm exec -- rishabh-ai-context help`  
+**“How many tokens saved?” / “Was it useful?”** → [FAQ in docs/COMMANDS.md](docs/COMMANDS.md#faq-how-many-tokens-did-you-save) · shown after `update` (`Tokens:` + `stats` + `doctor`)
 
 ### Verify npm install
 
@@ -34,7 +35,18 @@ npm install rishabh-ai-context --save-dev
 npm exec -- rishabh-ai-context help
 ```
 
-To pin a specific release: `npm install rishabh-ai-context@0.1.5 --save-dev` (replace with the version from `npm view`).
+To pin a specific release: `npm install rishabh-ai-context@0.1.6 --save-dev` (replace with the version from `npm view`).
+
+### Upgrade from an old version
+
+`npm run ai:update` rebuilds **your app’s** `.ai/` — it does **not** update the npm package. To get a newer **tool** release:
+
+```bash
+npm view rishabh-ai-context version
+npm install rishabh-ai-context@latest --save-dev
+npm exec -- rishabh-ai-context update
+npm run ai:doctor
+```
 
 ### `npm error could not determine executable to run`
 
@@ -99,6 +111,10 @@ npx rishabh-ai-context audit secrets,owasp,api   # subset
 
 Does **not** exploit live systems, read `.env` contents, or modify the project. Owner: **Rishabh Shah**.
 
+## Measuring savings & usefulness
+
+After `update`, the **`Tokens:`** line compares **indexed source ~X** to **always-on rules ~350**, **context.md**, and **one module ~W**. Run `stats` for per-file detail. There is no single “% saved” for every repo — use that line plus one real task; see **[docs/COMMANDS.md — FAQ](docs/COMMANDS.md#faq-how-many-tokens-did-you-save)** for scripts to answer “how many tokens?” and “was it useful?”.
+
 ## Why it saves tokens
 1. Always-on rules are ~350 tokens (protocol + module map), not the whole context.
 2. Cursor loads `mod-<name>.mdc` / `stack-*.mdc` only when matching files are in play.
@@ -132,8 +148,14 @@ Everything is generated for all IDEs at once from `.ai/`, so Cursor -> Antigravi
 - Monorepos: run inside each package (`--root packages/api`).
 
 ## Publish
+
+npm rejects publish if the version already exists — **bump first**, then publish:
+
 ```bash
-npm login && npm publish        # then: npx rishabh-ai-context
+npm test
+npm version patch          # bumps package.json (required before every publish)
+npm publish
+# optional: commit, tag v0.1.6, push to GitHub
 ```
 Test locally with `node bin/rishabh-ai-context.js --root <project> --local`.
 
