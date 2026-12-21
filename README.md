@@ -22,6 +22,20 @@ npm exec -- rishabh-ai-context hook     # optional git pre-commit
 
 **Prefer npm over npx:** after install use `npm exec -- rishabh-ai-context <cmd>` or `npm run ai:init|update|doctor|audit|security`. MCP in IDEs defaults to `npm exec` (use `--npx` on init to force npx).
 
+**All commands (plain English + flow diagrams):** [docs/COMMANDS.md](docs/COMMANDS.md) · Terminal: `npm exec -- rishabh-ai-context help`
+
+### Verify npm install
+
+After publish, confirm the registry and your local install (from any folder):
+
+```bash
+npm view rishabh-ai-context version
+npm install rishabh-ai-context --save-dev
+npm exec -- rishabh-ai-context help
+```
+
+To pin a specific release: `npm install rishabh-ai-context@0.1.5 --save-dev` (replace with the version from `npm view`).
+
 ### `npm error could not determine executable to run`
 
 Your log shows `npm exec -- rishabh-ai-context`. The `--` tells npm to run a **local binary** from `node_modules/.bin`. If the package is not installed there, npm cannot find an executable.
@@ -92,7 +106,21 @@ Does **not** exploit live systems, read `.env` contents, or modify the project. 
 4. MCP returns symbols/line ranges, not whole files.
 5. Lockfiles, build output, `.env` are denied/ignored; `doctor` / `security` catch misconfiguration early.
 
-`npx rishabh-ai-context stats` prints per-file token estimates (chars/4).
+`npm exec -- rishabh-ai-context stats` prints per-file token estimates (chars/4).
+
+## Command reference
+
+| Goal | Command |
+|------|---------|
+| First setup | `npm exec -- rishabh-ai-context init` |
+| Refresh after edits | `npm run ai:update` |
+| Health check | `npm run ai:doctor` |
+| Token budget per file | `npm exec -- rishabh-ai-context stats` |
+| Secret scan | `npm run ai:security` |
+| Security audits | `npm run ai:audit` or `audit list` |
+| Optional MCP servers | `mcp list` · `mcp add <name>` |
+| Auto-refresh on commit | `npm exec -- rishabh-ai-context hook` |
+| Full guide + flows | [docs/COMMANDS.md](docs/COMMANDS.md) |
 
 ## Switching IDEs mid-project
 Everything is generated for all IDEs at once from `.ai/`, so Cursor -> Antigravity -> Claude Code needs no migration. `--ide cursor,claude` limits output; the choice is stored in `.ai/config.json`.
@@ -103,6 +131,15 @@ Everything is generated for all IDEs at once from `.ai/`, so Cursor -> Antigravi
 - Analysis is regex-based (no AST), so dynamic patterns can be missed. For deeper accuracy swap `src/analyzers.js` for ts-morph / tree-sitter; the rest of the pipeline stays the same.
 - Monorepos: run inside each package (`--root packages/api`).
 
+## Publish
+```bash
+npm login && npm publish        # then: npx rishabh-ai-context
+```
+Test locally with `node bin/rishabh-ai-context.js --root <project> --local`.
+
+### GitHub Topics (for discoverability)
+
+Add on the repo **About** settings: `mcp`, `cursor`, `claude`, `ai`, `developer-tools`, `nextjs`, `nestjs`, `react`, `express`, `context`, `llm`, `token-optimization`, `security-audit`
 
 ## Author
 

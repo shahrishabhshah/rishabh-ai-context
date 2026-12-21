@@ -1,6 +1,6 @@
 {
   "name": "rishabh-ai-context",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Analyze a Node/Express/EJS/React/Next.js/NestJS project and generate token-efficient AI context, an MCP server, skills and rules for Cursor, Claude Code, Antigravity, Copilot, Windsurf and AGENTS.md tools.",
   "bin": {
     "rishabh-ai-context": "bin/rishabh-ai-context.js"
@@ -12,7 +12,8 @@
     "scripts",
     "README.md",
     "LICENSE",
-    "SECURITY.md"
+    "SECURITY.md",
+    "docs"
   ],
   "scripts": {
     "postinstall": "node scripts/postinstall.js",
@@ -43,12 +44,12 @@
     "name": "Rishabh Shah",
     "url": "https://www.linkedin.com/in/rishabh-shah-ai-expert/"
   },
-  "homepage": "https://github.com/rishabhailead/rishabh-ai-context#readme",
+  "homepage": "https://github.com/shahrishabhshah/rishabh-ai-context#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rishabhailead/rishabh-ai-context.git"
+    "url": "git+https://github.com/shahrishabhshah/rishabh-ai-context.git"
   },
   "bugs": {
-    "url": "https://github.com/rishabhailead/rishabh-ai-context/issues"
+    "url": "https://github.com/shahrishabhshah/rishabh-ai-context/issues"
   }
 }
