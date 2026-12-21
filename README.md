@@ -103,15 +103,6 @@ Everything is generated for all IDEs at once from `.ai/`, so Cursor -> Antigravi
 - Analysis is regex-based (no AST), so dynamic patterns can be missed. For deeper accuracy swap `src/analyzers.js` for ts-morph / tree-sitter; the rest of the pipeline stays the same.
 - Monorepos: run inside each package (`--root packages/api`).
 
-## Publish
-```bash
-npm login && npm publish        # then: npx rishabh-ai-context
-```
-Test locally with `node bin/rishabh-ai-context.js --root <project> --local`.
-
-### GitHub Topics (for discoverability)
-
-Add on the repo **About** settings: `mcp`, `cursor`, `claude`, `ai`, `developer-tools`, `nextjs`, `nestjs`, `react`, `express`, `context`, `llm`, `token-optimization`, `security-audit`
 
 ## Author
 
